@@ -1,0 +1,30 @@
+{
+  "name": "ServicePilot events",
+  "nodes": [
+    {
+      "parameters": {"httpMethod": "POST", "path": "servicepilot", "responseMode": "lastNode", "options": {}},
+      "id": "6f1d1c0e-0001-4a51-9a51-servicepilot1",
+      "name": "ServicePilot webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "servicepilot-events"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turn a ServicePilot event into an owner notification.\n// Connect the output to Telegram / Gmail / Slack / Google Sheets nodes as you like.\nconst out = [];\nfor (const item of $input.all()) {\n  const b = item.json.body || item.json;\n  const p = b.payload || {};\n  const text = {\n    safety_alert: `SAFETY: ${p.customer} (${p.ticket}) reported ${(p.flags || []).join(', ')}. P1 dispatched.`,\n    approval_needed: `Approval needed: ${p.ticket}, Rs ${p.total}.`,\n    quote_approved: `Quote approved for ${p.ticket}: Rs ${p.total}.`,\n    job_scheduled: `Job ${p.ticket} booked: ${p.tech} on ${p.date} ${p.slot}.`,\n    invoice_issued: `Invoice issued for ${p.ticket}: Rs ${p.total}.`,\n    sla_breach: `SLA breach: ${p.ticket} (${p.priority}).`,\n    needs_human: `Customer reply needs you on ${p.ticket}: ${p.text}`\n  }[b.event] || `ServicePilot event ${b.event}`;\n  const urgent = ['safety_alert', 'sla_breach'].includes(b.event);\n  out.push({ json: { event: b.event, urgent, text, ticket: p.ticket || null, received_at: new Date().toISOString() } });\n}\nreturn out;"
+      },
+      "id": "6f1d1c0e-0002-4a51-9a51-servicepilot2",
+      "name": "Format owner notification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [260, 0]
+    }
+  ],
+  "connections": {
+    "ServicePilot webhook": {"main": [[{"node": "Format owner notification", "type": "main", "index": 0}]]}
+  },
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "id": "spEvents0000001"
+}
