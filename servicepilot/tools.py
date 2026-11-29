@@ -415,7 +415,7 @@ def policy_check(ctx: Ctx) -> dict:
     return {"needs_approval": needs, "reasons": reasons or ["under limit, repeat/AMC customer, routine"]}
 
 
-@tool("request_approval", "Put a quote or invoice in the owner's approval queue (human-in-the-loop).", {"kind": "quote|invoice"})
+@tool("request_approval", "Put a quote or invoice in the owner's approval queue (human-in-the-loop).", {"kind": "quote|invoice"}, risk="money")
 def request_approval(ctx: Ctx, kind: str = "quote", reasons: list | None = None) -> dict:
     ref = ctx.mem["quote_id"] if kind == "quote" else ctx.mem["invoice_id"]
     doc = ctx.store.find("quotes" if kind == "quote" else "invoices", ref)
@@ -430,7 +430,7 @@ def request_approval(ctx: Ctx, kind: str = "quote", reasons: list | None = None)
     return {"approval_id": aid, "status": "pending", "kind": kind}
 
 
-@tool("auto_approve", "Approve a low-risk quote under policy without the owner (logged).")
+@tool("auto_approve", "Approve a low-risk quote under policy without the owner (logged).", risk="money")
 def auto_approve(ctx: Ctx) -> dict:
     q = ctx.store.find("quotes", ctx.mem["quote_id"])
     q["status"] = "approved"

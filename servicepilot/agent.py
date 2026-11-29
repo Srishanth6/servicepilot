@@ -426,7 +426,7 @@ class Agent:
 
 
 def _summary_template(f: dict) -> str:
-    parts = [f"{f['requests_handled']} of {f['requests_received']} requests handled; {f['tickets']} tickets open or in progress."]
+    parts = [f"{f['requests_handled']} of {f['requests_received']} requests handled; {f['tickets']} jobs on the board."]
     parts.append(f"Invoiced today {inr(f['revenue_invoiced'])}; {inr(f['quote_pipeline'])} in quotes awaiting the customer or you.")
     tail = []
     if f["pending_approvals"]:
