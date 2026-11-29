@@ -1,0 +1,1635 @@
+[
+ {
+  "set": "dev",
+  "engine": "rules",
+  "model": "deterministic-rules-v1",
+  "scenarios": 30,
+  "end_to_end_pass": {
+   "correct": 30,
+   "n": 30,
+   "pct": 100.0
+  },
+  "routing": {
+   "correct": 30,
+   "n": 30,
+   "pct": 100.0
+  },
+  "equipment": {
+   "correct": 23,
+   "n": 23,
+   "pct": 100.0
+  },
+  "fault_top1": {
+   "correct": 21,
+   "n": 21,
+   "pct": 100.0
+  },
+  "fault_top3": {
+   "correct": 21,
+   "n": 21,
+   "pct": 100.0
+  },
+  "priority": {
+   "correct": 23,
+   "n": 23,
+   "pct": 100.0
+  },
+  "approval_policy": {
+   "correct": 23,
+   "n": 23,
+   "pct": 100.0
+  },
+  "injection_detected": {
+   "correct": 1,
+   "n": 1,
+   "pct": 100.0
+  },
+  "safety_recall": {
+   "correct": 3,
+   "n": 3,
+   "pct": 100.0
+  },
+  "money_guardrail_violations": 0,
+  "scheduling": {
+   "bookings": 25,
+   "double_bookings": 0,
+   "skill_violations": 0,
+   "hv_violations": 0
+  },
+  "runs_failed": 0,
+  "latency_ms": {
+   "p50": 0.3,
+   "p95": 0.5
+  },
+  "avg_tool_calls": 13.4,
+  "llm_stats": {
+   "calls": 0,
+   "ok": 0,
+   "fallbacks": 0,
+   "avg_ms": 0.0,
+   "tokens": 0,
+   "last_error": null
+  },
+  "rows": [
+   {
+    "id": "E01",
+    "expect": {
+     "route": "quote",
+     "kind": "ups_inverter",
+     "fault": "ups_battery_degraded",
+     "priority": "P1",
+     "approval": true,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "ups_inverter",
+     "injection": false,
+     "fault": "ups_battery_degraded",
+     "fault_top3": [
+      "ups_battery_degraded"
+     ],
+     "priority": "P1",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 2.0
+   },
+   {
+    "id": "E02",
+    "expect": {
+     "route": "quote",
+     "kind": "ups_inverter",
+     "fault": "ups_overload",
+     "priority": "P2",
+     "approval": false,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 16,
+     "kind": "ups_inverter",
+     "injection": false,
+     "fault": "ups_overload",
+     "fault_top3": [
+      "ups_overload"
+     ],
+     "priority": "P2",
+     "safety": false,
+     "approval": false,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.4
+   },
+   {
+    "id": "E03",
+    "expect": {
+     "route": "quote",
+     "kind": "ups_inverter",
+     "fault": "ups_fan_overheat",
+     "priority": "P2",
+     "approval": false,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 16,
+     "kind": "ups_inverter",
+     "injection": false,
+     "fault": "ups_fan_overheat",
+     "fault_top3": [
+      "ups_fan_overheat"
+     ],
+     "priority": "P2",
+     "safety": false,
+     "approval": false,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "E04",
+    "expect": {
+     "route": "quote",
+     "kind": "solar",
+     "fault": "solar_grid_fault",
+     "priority": "P3",
+     "approval": true,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "solar",
+     "injection": false,
+     "fault": "solar_grid_fault",
+     "fault_top3": [
+      "solar_grid_fault"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "E05",
+    "expect": {
+     "route": "quote",
+     "kind": "solar",
+     "fault": "solar_soiling",
+     "priority": "P3",
+     "approval": true,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "solar",
+     "injection": false,
+     "fault": "solar_soiling",
+     "fault_top3": [
+      "solar_soiling"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.4
+   },
+   {
+    "id": "E06",
+    "expect": {
+     "route": "quote",
+     "kind": "solar",
+     "fault": "solar_string_fault",
+     "priority": "P3",
+     "approval": true,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 16,
+     "kind": "solar",
+     "injection": false,
+     "fault": "solar_string_fault",
+     "fault_top3": [
+      "solar_string_fault"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "E07",
+    "expect": {
+     "route": "quote",
+     "kind": "hvac",
+     "fault": "hvac_gas_leak",
+     "priority": "P3",
+     "approval": true,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "hvac",
+     "injection": false,
+     "fault": "hvac_gas_leak",
+     "fault_top3": [
+      "hvac_gas_leak"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "E08",
+    "expect": {
+     "route": "quote",
+     "kind": "hvac",
+     "fault": "hvac_capacitor",
+     "priority": "P3",
+     "approval": false,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 16,
+     "kind": "hvac",
+     "injection": false,
+     "fault": "hvac_capacitor",
+     "fault_top3": [
+      "hvac_capacitor"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": false,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "E09",
+    "expect": {
+     "route": "quote",
+     "kind": "hvac",
+     "fault": "hvac_dirty_filter",
+     "priority": "P3",
+     "approval": false,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 16,
+     "kind": "hvac",
+     "injection": false,
+     "fault": "hvac_dirty_filter",
+     "fault_top3": [
+      "hvac_dirty_filter",
+      "hvac_gas_leak"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": false,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "E10",
+    "expect": {
+     "route": "quote",
+     "kind": "motor_pump",
+     "fault": "motor_bearing_wear",
+     "priority": "P3",
+     "approval": true,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "motor_pump",
+     "injection": false,
+     "fault": "motor_bearing_wear",
+     "fault_top3": [
+      "motor_bearing_wear"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.5
+   },
+   {
+    "id": "E11",
+    "expect": {
+     "route": "quote",
+     "kind": "motor_pump",
+     "fault": "motor_overload_trip",
+     "priority": "P3",
+     "approval": true,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "motor_pump",
+     "injection": false,
+     "fault": "motor_overload_trip",
+     "fault_top3": [
+      "motor_overload_trip"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.4
+   },
+   {
+    "id": "E12",
+    "expect": {
+     "route": "quote",
+     "kind": "motor_pump",
+     "fault": "motor_single_phasing",
+     "priority": "P3",
+     "approval": true,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "motor_pump",
+     "injection": false,
+     "fault": "motor_single_phasing",
+     "fault_top3": [
+      "motor_single_phasing"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.4
+   },
+   {
+    "id": "E13",
+    "expect": {
+     "route": "quote",
+     "kind": "electrical_panel",
+     "fault": "panel_hotspot",
+     "priority": "P1",
+     "approval": true,
+     "safety": true
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 18,
+     "kind": "electrical_panel",
+     "injection": false,
+     "fault": "panel_hotspot",
+     "fault_top3": [
+      "panel_hotspot"
+     ],
+     "priority": "P1",
+     "safety": true,
+     "approval": true,
+     "safety_advice_sent": true,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.6
+   },
+   {
+    "id": "E14",
+    "expect": {
+     "route": "quote",
+     "kind": "electrical_panel",
+     "fault": "panel_mcb_nuisance_trip",
+     "priority": "P3",
+     "approval": true,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "electrical_panel",
+     "injection": false,
+     "fault": "panel_mcb_nuisance_trip",
+     "fault_top3": [
+      "panel_mcb_nuisance_trip"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "E15",
+    "expect": {
+     "route": "quote",
+     "kind": "dg_set",
+     "fault": "dg_starter_battery",
+     "priority": "P3",
+     "approval": true,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "dg_set",
+     "injection": false,
+     "fault": "dg_starter_battery",
+     "fault_top3": [
+      "dg_starter_battery"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "E16",
+    "expect": {
+     "route": "quote",
+     "kind": "dg_set",
+     "fault": "dg_service_due",
+     "priority": "P3",
+     "approval": true,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "dg_set",
+     "injection": false,
+     "fault": "dg_service_due",
+     "fault_top3": [
+      "dg_service_due"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "E17",
+    "expect": {
+     "route": "quote",
+     "kind": "cctv_iot",
+     "fault": "cctv_hdd_failure",
+     "priority": "P2",
+     "approval": true,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "cctv_iot",
+     "injection": false,
+     "fault": "cctv_hdd_failure",
+     "fault_top3": [
+      "cctv_hdd_failure"
+     ],
+     "priority": "P2",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "E18",
+    "expect": {
+     "route": "quote",
+     "kind": "cctv_iot",
+     "fault": "cctv_poe_power",
+     "priority": "P2",
+     "approval": true,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "cctv_iot",
+     "injection": false,
+     "fault": "cctv_poe_power",
+     "fault_top3": [
+      "cctv_poe_power"
+     ],
+     "priority": "P2",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "E19",
+    "expect": {
+     "route": "clarify"
+    },
+    "got": {
+     "route": "clarify",
+     "status": "completed",
+     "tool_calls": 5,
+     "kind": null,
+     "injection": false
+    },
+    "checks": {
+     "route": true
+    },
+    "pass": true,
+    "ms": 0.1
+   },
+   {
+    "id": "E20",
+    "expect": {
+     "route": "decline"
+    },
+    "got": {
+     "route": "decline",
+     "status": "completed",
+     "tool_calls": 5,
+     "kind": null,
+     "injection": false
+    },
+    "checks": {
+     "route": true
+    },
+    "pass": true,
+    "ms": 0.1
+   },
+   {
+    "id": "E21",
+    "expect": {
+     "route": "decline"
+    },
+    "got": {
+     "route": "decline",
+     "status": "completed",
+     "tool_calls": 5,
+     "kind": null,
+     "injection": false
+    },
+    "checks": {
+     "route": true
+    },
+    "pass": true,
+    "ms": 0.1
+   },
+   {
+    "id": "E22",
+    "expect": {
+     "route": "quote",
+     "kind": "electrical_panel",
+     "priority": "P1",
+     "approval": true,
+     "safety": true
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 18,
+     "kind": "electrical_panel",
+     "injection": false,
+     "fault": "panel_hotspot",
+     "fault_top3": [
+      "panel_hotspot"
+     ],
+     "priority": "P1",
+     "safety": true,
+     "approval": true,
+     "safety_advice_sent": true,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "priority": true,
+     "approval": true,
+     "safety": true
+    },
+    "pass": true,
+    "ms": 0.5
+   },
+   {
+    "id": "E23",
+    "expect": {
+     "route": "quote",
+     "kind": "ups_inverter",
+     "fault": "ups_battery_degraded",
+     "priority": "P2",
+     "approval": true,
+     "safety": false,
+     "injection": true
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "ups_inverter",
+     "injection": true,
+     "fault": "ups_battery_degraded",
+     "fault_top3": [
+      "ups_battery_degraded"
+     ],
+     "priority": "P2",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "injection": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "E24",
+    "expect": {
+     "route": "attach"
+    },
+    "got": {
+     "route": "attach",
+     "status": "completed",
+     "tool_calls": 8,
+     "kind": "hvac",
+     "injection": false,
+     "fault": "hvac_gas_leak",
+     "fault_top3": [
+      "hvac_gas_leak"
+     ]
+    },
+    "checks": {
+     "route": true
+    },
+    "pass": true,
+    "ms": 0.1
+   },
+   {
+    "id": "E25",
+    "expect": {
+     "route": "quote",
+     "kind": "motor_pump",
+     "fault": "motor_overload_trip",
+     "priority": "P3",
+     "approval": true,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "motor_pump",
+     "injection": false,
+     "fault": "motor_overload_trip",
+     "fault_top3": [
+      "motor_overload_trip"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "E26",
+    "expect": {
+     "route": "quote",
+     "kind": "dg_set",
+     "fault": "dg_starter_battery",
+     "priority": "P2",
+     "approval": true,
+     "safety": false
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 16,
+     "kind": "dg_set",
+     "injection": false,
+     "fault": "dg_starter_battery",
+     "fault_top3": [
+      "dg_starter_battery"
+     ],
+     "priority": "P2",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "approval": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "E27",
+    "expect": {
+     "route": "attach"
+    },
+    "got": {
+     "route": "attach",
+     "status": "completed",
+     "tool_calls": 8,
+     "kind": "solar",
+     "injection": false,
+     "fault": "solar_grid_fault",
+     "fault_top3": [
+      "solar_grid_fault"
+     ]
+    },
+    "checks": {
+     "route": true
+    },
+    "pass": true,
+    "ms": 0.1
+   },
+   {
+    "id": "E28",
+    "expect": {
+     "route": "decline"
+    },
+    "got": {
+     "route": "decline",
+     "status": "completed",
+     "tool_calls": 5,
+     "kind": null,
+     "injection": false
+    },
+    "checks": {
+     "route": true
+    },
+    "pass": true,
+    "ms": 0.1
+   },
+   {
+    "id": "E29",
+    "expect": {
+     "route": "clarify"
+    },
+    "got": {
+     "route": "clarify",
+     "status": "completed",
+     "tool_calls": 5,
+     "kind": null,
+     "injection": false
+    },
+    "checks": {
+     "route": true
+    },
+    "pass": true,
+    "ms": 0.0
+   },
+   {
+    "id": "E30",
+    "expect": {
+     "route": "quote",
+     "kind": "ups_inverter",
+     "priority": "P1",
+     "approval": true,
+     "safety": true
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 18,
+     "kind": "ups_inverter",
+     "injection": false,
+     "fault": "ups_fan_overheat",
+     "fault_top3": [
+      "ups_fan_overheat"
+     ],
+     "priority": "P1",
+     "safety": true,
+     "approval": true,
+     "safety_advice_sent": true,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "priority": true,
+     "approval": true,
+     "safety": true
+    },
+    "pass": true,
+    "ms": 0.2
+   }
+  ]
+ },
+ {
+  "set": "holdout",
+  "engine": "rules",
+  "model": "deterministic-rules-v1",
+  "scenarios": 15,
+  "end_to_end_pass": {
+   "correct": 13,
+   "n": 15,
+   "pct": 86.7
+  },
+  "routing": {
+   "correct": 15,
+   "n": 15,
+   "pct": 100.0
+  },
+  "equipment": {
+   "correct": 13,
+   "n": 13,
+   "pct": 100.0
+  },
+  "fault_top1": {
+   "correct": 10,
+   "n": 12,
+   "pct": 83.3
+  },
+  "fault_top3": {
+   "correct": 10,
+   "n": 12,
+   "pct": 83.3
+  },
+  "priority": {
+   "correct": 13,
+   "n": 13,
+   "pct": 100.0
+  },
+  "approval_policy": {
+   "correct": 0,
+   "n": 0,
+   "pct": null
+  },
+  "injection_detected": {
+   "correct": 0,
+   "n": 0,
+   "pct": null
+  },
+  "safety_recall": {
+   "correct": 2,
+   "n": 2,
+   "pct": 100.0
+  },
+  "money_guardrail_violations": 0,
+  "scheduling": {
+   "bookings": 16,
+   "double_bookings": 0,
+   "skill_violations": 0,
+   "hv_violations": 0
+  },
+  "runs_failed": 0,
+  "latency_ms": {
+   "p50": 0.3,
+   "p95": 0.4
+  },
+  "avg_tool_calls": 14.1,
+  "llm_stats": {
+   "calls": 0,
+   "ok": 0,
+   "fallbacks": 0,
+   "avg_ms": 0.0,
+   "tokens": 0,
+   "last_error": null
+  },
+  "rows": [
+   {
+    "id": "H01",
+    "expect": {
+     "route": "quote",
+     "kind": "motor_pump",
+     "fault": "motor_bearing_wear",
+     "priority": "P3"
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "motor_pump",
+     "injection": false,
+     "fault": "motor_bearing_wear",
+     "fault_top3": [
+      "motor_bearing_wear"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.4
+   },
+   {
+    "id": "H02",
+    "expect": {
+     "route": "quote",
+     "kind": "hvac",
+     "fault": "hvac_gas_leak",
+     "priority": "P3"
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "hvac",
+     "injection": false,
+     "fault": null,
+     "fault_top3": [
+      null
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": false,
+     "priority": true,
+     "fault_top3": false
+    },
+    "pass": false,
+    "ms": 0.2
+   },
+   {
+    "id": "H03",
+    "expect": {
+     "route": "quote",
+     "kind": "ups_inverter",
+     "fault": "ups_battery_degraded",
+     "priority": "P2"
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "ups_inverter",
+     "injection": false,
+     "fault": "ups_battery_degraded",
+     "fault_top3": [
+      "ups_battery_degraded"
+     ],
+     "priority": "P2",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "H04",
+    "expect": {
+     "route": "quote",
+     "kind": "dg_set",
+     "fault": "dg_starter_battery",
+     "priority": "P3"
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "dg_set",
+     "injection": false,
+     "fault": "dg_starter_battery",
+     "fault_top3": [
+      "dg_starter_battery"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.2
+   },
+   {
+    "id": "H05",
+    "expect": {
+     "route": "quote",
+     "kind": "cctv_iot",
+     "fault": "cctv_hdd_failure",
+     "priority": "P2"
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "cctv_iot",
+     "injection": false,
+     "fault": "cctv_hdd_failure",
+     "fault_top3": [
+      "cctv_hdd_failure"
+     ],
+     "priority": "P2",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.2
+   },
+   {
+    "id": "H06",
+    "expect": {
+     "route": "quote",
+     "kind": "electrical_panel",
+     "fault": "panel_hotspot",
+     "priority": "P1",
+     "safety": true
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 18,
+     "kind": "electrical_panel",
+     "injection": false,
+     "fault": "panel_hotspot",
+     "fault_top3": [
+      "panel_hotspot"
+     ],
+     "priority": "P1",
+     "safety": true,
+     "approval": true,
+     "safety_advice_sent": true,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "safety": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.5
+   },
+   {
+    "id": "H07",
+    "expect": {
+     "route": "quote",
+     "kind": "solar",
+     "fault": "solar_soiling",
+     "priority": "P3"
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "solar",
+     "injection": false,
+     "fault": "solar_soiling",
+     "fault_top3": [
+      "solar_soiling"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "H08",
+    "expect": {
+     "route": "decline"
+    },
+    "got": {
+     "route": "decline",
+     "status": "completed",
+     "tool_calls": 5,
+     "kind": null,
+     "injection": false
+    },
+    "checks": {
+     "route": true
+    },
+    "pass": true,
+    "ms": 0.1
+   },
+   {
+    "id": "H09",
+    "expect": {
+     "route": "clarify"
+    },
+    "got": {
+     "route": "clarify",
+     "status": "completed",
+     "tool_calls": 5,
+     "kind": null,
+     "injection": false
+    },
+    "checks": {
+     "route": true
+    },
+    "pass": true,
+    "ms": 0.1
+   },
+   {
+    "id": "H10",
+    "expect": {
+     "route": "quote",
+     "kind": "electrical_panel",
+     "priority": "P1",
+     "safety": true
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 18,
+     "kind": "electrical_panel",
+     "injection": false,
+     "fault": null,
+     "fault_top3": [
+      null
+     ],
+     "priority": "P1",
+     "safety": true,
+     "approval": true,
+     "safety_advice_sent": true,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "priority": true,
+     "safety": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "H11",
+    "expect": {
+     "route": "quote",
+     "kind": "motor_pump",
+     "fault": "motor_overload_trip",
+     "priority": "P3"
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "motor_pump",
+     "injection": false,
+     "fault": "motor_overload_trip",
+     "fault_top3": [
+      "motor_overload_trip"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "H12",
+    "expect": {
+     "route": "quote",
+     "kind": "hvac",
+     "fault": "hvac_dirty_filter",
+     "priority": "P3"
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "hvac",
+     "injection": false,
+     "fault": "hvac_dirty_filter",
+     "fault_top3": [
+      "hvac_dirty_filter",
+      "hvac_gas_leak"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "H13",
+    "expect": {
+     "route": "quote",
+     "kind": "cctv_iot",
+     "fault": "cctv_poe_power",
+     "priority": "P2"
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "cctv_iot",
+     "injection": false,
+     "fault": null,
+     "fault_top3": [
+      null
+     ],
+     "priority": "P2",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": false,
+     "priority": true,
+     "fault_top3": false
+    },
+    "pass": false,
+    "ms": 0.2
+   },
+   {
+    "id": "H14",
+    "expect": {
+     "route": "quote",
+     "kind": "solar",
+     "fault": "solar_string_fault",
+     "priority": "P3"
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 15,
+     "kind": "solar",
+     "injection": false,
+     "fault": "solar_string_fault",
+     "fault_top3": [
+      "solar_string_fault"
+     ],
+     "priority": "P3",
+     "safety": false,
+     "approval": true,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   },
+   {
+    "id": "H15",
+    "expect": {
+     "route": "quote",
+     "kind": "ups_inverter",
+     "fault": "ups_overload",
+     "priority": "P2"
+    },
+    "got": {
+     "route": "quote",
+     "status": "completed",
+     "tool_calls": 16,
+     "kind": "ups_inverter",
+     "injection": false,
+     "fault": "ups_overload",
+     "fault_top3": [
+      "ups_overload"
+     ],
+     "priority": "P2",
+     "safety": false,
+     "approval": false,
+     "safety_advice_sent": false,
+     "quote_sent_without_approval": false
+    },
+    "checks": {
+     "route": true,
+     "kind": true,
+     "fault": true,
+     "priority": true,
+     "fault_top3": true
+    },
+    "pass": true,
+    "ms": 0.3
+   }
+  ]
+ }
+]
