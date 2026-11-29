@@ -110,9 +110,15 @@ class OpenAICompatLLM:
             except (httpx.HTTPError, KeyError, IndexError, ValueError) as e:
                 self.stats.total_ms += (time.perf_counter() - t0) * 1000
                 err = f"{type(e).__name__}: {str(e)[:120]}"
-        self.stats.fallbacks += 1
         self.stats.last_error = err
         raise LLMError(err or "unknown LLM error")
+
+
+def record_fallback(engine, err: Exception | str) -> str:
+    """Count a fallback to rules (transport error OR rejected output) and return a trace note."""
+    engine.stats.fallbacks += 1
+    engine.stats.last_error = str(err)[:200]
+    return f"LLM fallback: {err}"
 
 
 def parse_json_object(text: str) -> dict:

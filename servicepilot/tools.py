@@ -13,7 +13,7 @@ from datetime import datetime, timedelta
 from typing import Any, Callable
 
 from . import kb
-from .llm import LLMError, RuleEngine
+from .llm import LLMError, RuleEngine, record_fallback
 from .state import IST, Store
 
 
@@ -127,7 +127,7 @@ def understand_request(ctx: Ctx) -> dict:
                 result["equipment_kind"], note = rules["equipment_kind"], "LLM gave no equipment; rule detector used"
             engine = ctx.llm.name
         except LLMError as e:
-            note = f"LLM fallback: {e}"
+            note = record_fallback(ctx.llm, e)
     ctx.mem["understanding"] = result
     return {**result, "engine": engine, **({"note": note} if note else {})}
 
@@ -166,7 +166,7 @@ def diagnose_fault(ctx: Ctx) -> dict:
             cands = [pick] + [c for c in cands if c["code"] != code]
             engine = ctx.llm.name
         except (LLMError, ValueError, TypeError) as e:
-            note = f"LLM fallback: {e}"
+            note = record_fallback(ctx.llm, e)
     top = cands[0] if cands else None
     ctx.mem["diagnosis"] = top
     ctx.mem["candidates"] = cands
@@ -506,7 +506,7 @@ def draft_message(ctx: Ctx, purpose: str, **facts) -> dict:
                 raise LLMError("draft omitted the quoted total")
             body, engine = cand, ctx.llm.name
         except LLMError as e:
-            note = f"LLM fallback: {e}"
+            note = record_fallback(ctx.llm, e)
     ctx.mem["draft"] = {"purpose": purpose, "body": body}
     return {"purpose": purpose, "body": body, "engine": engine, **({"note": note} if note else {})}
 

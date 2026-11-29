@@ -13,7 +13,7 @@ import time
 from datetime import datetime, timedelta
 
 from . import kb
-from .llm import LLMError, RuleEngine
+from .llm import LLMError, RuleEngine, record_fallback
 from .state import Store
 from .tools import Ctx, INSPECTION, _quote_lines, inr, run_tool
 
@@ -418,8 +418,10 @@ class Agent:
                 allowed = set(re.findall(r"\d[\d,]*", str(facts))) | {f"{facts['revenue_invoiced']:,}", f"{facts['quote_pipeline']:,}"}
                 if txt and nums <= allowed:
                     narrative, engine = txt, self.llm.name
-            except LLMError:
-                pass
+                else:
+                    record_fallback(self.llm, "brief contained numbers not in the facts")
+            except LLMError as e:
+                record_fallback(self.llm, e)
         return {**facts, "brief": narrative, "brief_engine": engine}
 
 
@@ -456,8 +458,9 @@ def classify_reply(text: str, llm=None) -> tuple[str, str]:
             out = llm.complete_json("Classify the customer's reply to a service quote. JSON {\"intent\": accept|decline|reschedule|unclear}.", text[:500], max_tokens=40)
             if out.get("intent") in ("accept", "decline", "reschedule", "unclear"):
                 return out["intent"], llm.name
-        except LLMError:
-            pass
+            record_fallback(llm, f"invalid intent {out.get('intent')!r}")
+        except LLMError as e:
+            record_fallback(llm, e)
     return rule, "rules"
 
 
