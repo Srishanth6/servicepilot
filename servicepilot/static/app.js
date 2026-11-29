@@ -238,4 +238,5 @@ $("#run-eval").onclick = (e) => act(e.target, async () => {
   <p class="small muted">Engine: ${esc(rs[0].engine)}. Small, builder-written sets; the held-out set was written after the rules were frozen. Full per-scenario table: docs/EVAL.md.</p></div>`;
 });
 
+window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if ($("#tab-" + t)) showTab(t); });
 boot().catch((e) => toast("⚠️ " + e.message));

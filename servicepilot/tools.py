@@ -527,7 +527,8 @@ def send_message(ctx: Ctx, purpose: str | None = None, body: str | None = None, 
             raise PermissionError("guardrail: invoice not approved, message blocked")
     cust = ctx.mem.get("customer") or {}
     msg_id = ctx.store.next_id("msg", "OUT")
-    out = {"id": msg_id, "to": cust.get("email") or cust.get("phone") or (ctx.mem.get("message") or {}).get("from"),
+    # reply on the channel the customer used
+    out = {"id": msg_id, "to": (ctx.mem.get("message") or {}).get("from") or cust.get("email") or cust.get("phone"),
            "channel": (ctx.mem.get("message") or {}).get("channel", "email"), "purpose": purpose, "body": body,
            "ticket_id": tid, "at": ctx.store.now.isoformat()}
     ctx.store.data["outbox"].append(out)
