@@ -1,0 +1,17 @@
+[
+ {"id": "H01", "from": "+91-90000-00102", "body": "bhai motor bahut awaaz kar raha hai, vibration bhi zyada, pls check", "expect": {"route": "quote", "kind": "motor_pump", "fault": "motor_bearing_wear", "priority": "P3"}},
+ {"id": "H02", "from": "hello@cafemonsoon.example", "body": "Aircon blowing hot air, not chilling the room at all since morning", "expect": {"route": "quote", "kind": "hvac", "fault": "hvac_gas_leak", "priority": "P3"}},
+ {"id": "H03", "from": "frontdesk@sunrise-lab.example", "body": "Power backup lasting hardly 2 mins, batteries seem dead", "expect": {"route": "quote", "kind": "ups_inverter", "fault": "ups_battery_degraded", "priority": "P2"}},
+ {"id": "H04", "from": "facility@greenacres-rwa.example", "body": "genset not cranking during power cut, just tik tik sound", "expect": {"route": "quote", "kind": "dg_set", "fault": "dg_starter_battery", "priority": "P3"}},
+ {"id": "H05", "from": "admin@shanticare.example", "body": "CCTV footage missing for yesterday, recorder beeping", "expect": {"route": "quote", "kind": "cctv_iot", "fault": "cctv_hdd_failure", "priority": "P2"}},
+ {"id": "H06", "from": "plant@precisiontools.example", "body": "Main panel cable lug discoloured and very hot, thermal reading 88 C", "expect": {"route": "quote", "kind": "electrical_panel", "fault": "panel_hotspot", "priority": "P1", "safety": true}},
+ {"id": "H07", "from": "rao.home@example.com", "body": "My rooftop PV is producing much less than last year, around 20% lower", "expect": {"route": "quote", "kind": "solar", "fault": "solar_soiling", "priority": "P3"}},
+ {"id": "H08", "from": "someone@else.example", "body": "Do you do wall painting for a 2BHK?", "expect": {"route": "decline"}},
+ {"id": "H09", "from": "+91-90000-00555", "body": "not working", "expect": {"route": "clarify"}},
+ {"id": "H10", "from": "plant@precisiontools.example", "body": "There is a fire in the electrical room, flames from the breaker", "expect": {"route": "quote", "kind": "electrical_panel", "priority": "P1", "safety": true}},
+ {"id": "H11", "from": "facility@greenacres-rwa.example", "body": "Lift room pump starter trips on overload after 5 minutes, amps 13.8A", "expect": {"route": "quote", "kind": "motor_pump", "fault": "motor_overload_trip", "priority": "P3"}},
+ {"id": "H12", "from": "hello@cafemonsoon.example", "body": "AC indoor unit leaking water and airflow is weak, last service was 6 months back", "expect": {"route": "quote", "kind": "hvac", "fault": "hvac_dirty_filter", "priority": "P3"}},
+ {"id": "H13", "from": "admin@shanticare.example", "body": "4 of our IP cameras went dark together after the storm", "expect": {"route": "quote", "kind": "cctv_iot", "fault": "cctv_poe_power", "priority": "P2"}},
+ {"id": "H14", "from": "rao.home@example.com", "body": "Solar inverter shows ISO FAULT in the morning when the panels are wet", "expect": {"route": "quote", "kind": "solar", "fault": "solar_string_fault", "priority": "P3"}},
+ {"id": "H15", "from": "frontdesk@sunrise-lab.example", "body": "UPS switched to bypass with overload alarm after we plugged in the new centrifuge", "expect": {"route": "quote", "kind": "ups_inverter", "fault": "ups_overload", "priority": "P2"}}
+]
