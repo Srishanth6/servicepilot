@@ -5,3 +5,8 @@ __pycache__/
 var/
 .env
 *.tmp
+node_modules/
+*.sqlite
+.n8n/
+.env.*
+!.env.example
