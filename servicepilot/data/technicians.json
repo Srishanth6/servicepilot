@@ -1,0 +1,10 @@
+[
+  {"id": "T1", "name": "Ravi K.", "skills": ["electrical_panel", "dg_set", "motor_pump"], "zones": ["Balanagar", "Kukatpally", "Miyapur"], "level": "senior", "hv_certified": true, "rate_multiplier": 1.0,
+   "busy": [{"day_offset": 0, "slot": "09:00", "job": "PM visit (AMC)"}]},
+  {"id": "T2", "name": "Anitha S.", "skills": ["hvac", "electrical_panel"], "zones": ["Gachibowli", "Kondapur", "Madhapur"], "level": "senior", "hv_certified": false, "rate_multiplier": 1.0,
+   "busy": [{"day_offset": 0, "slot": "11:00", "job": "AC install"}]},
+  {"id": "T3", "name": "Imran M.", "skills": ["ups_inverter", "battery", "solar"], "zones": ["Kukatpally", "Kondapur", "Gachibowli", "Miyapur"], "level": "mid", "hv_certified": false, "rate_multiplier": 1.0,
+   "busy": [{"day_offset": 0, "slot": "09:00", "job": "Battery swap"}]},
+  {"id": "T4", "name": "Deepa R.", "skills": ["cctv_iot", "motor_pump", "solar"], "zones": ["Miyapur", "Kukatpally", "Kondapur"], "level": "mid", "hv_certified": false, "rate_multiplier": 1.0,
+   "busy": []}
+]

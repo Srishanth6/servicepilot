@@ -1,0 +1,20 @@
+[
+  {"id": "C001", "name": "Sunrise Diagnostics Lab", "contact": "Front desk", "phone": "+91-90000-00101", "email": "frontdesk@sunrise-lab.example", "zone": "Kukatpally", "type": "clinic", "amc": true, "language": "en",
+   "equipment": [{"id": "EQ-101", "kind": "ups_inverter", "model": "5 kVA online UPS, 16 x 12V batteries", "installed": "2023-02-10"}],
+   "history": [{"job": "J-0907", "date": "2026-11-12", "summary": "UPS battery bank load test; 2 weak cells noted", "fault": "ups_battery_degraded", "amount": 1888}]},
+  {"id": "C002", "name": "Green Acres Apartments RWA", "contact": "Facility manager", "phone": "+91-90000-00102", "email": "facility@greenacres-rwa.example", "zone": "Miyapur", "type": "residential_society", "amc": true, "language": "en",
+   "equipment": [{"id": "EQ-201", "kind": "motor_pump", "model": "7.5 HP borewell submersible pump", "installed": "2021-06-01"}, {"id": "EQ-202", "kind": "dg_set", "model": "62.5 kVA diesel generator", "installed": "2020-01-15"}],
+   "history": []},
+  {"id": "C003", "name": "Café Monsoon", "contact": "Owner", "phone": "+91-90000-00103", "email": "hello@cafemonsoon.example", "zone": "Gachibowli", "type": "restaurant", "amc": false, "language": "en",
+   "equipment": [{"id": "EQ-301", "kind": "hvac", "model": "2 x 2 TR split AC", "installed": "2022-04-20"}],
+   "history": [{"job": "J-0721", "date": "2026-07-03", "summary": "AC filter and coil cleaning", "fault": "hvac_dirty_filter", "amount": 1652}]},
+  {"id": "C004", "name": "Precision Tools Workshop", "contact": "Plant supervisor", "phone": "+91-90000-00104", "email": "plant@precisiontools.example", "zone": "Balanagar", "type": "factory", "amc": true, "language": "en",
+   "equipment": [{"id": "EQ-401", "kind": "electrical_panel", "model": "415V main LT panel, 400A", "installed": "2019-09-09"}, {"id": "EQ-402", "kind": "motor_pump", "model": "15 kW lathe spindle motor", "installed": "2020-03-03"}],
+   "history": []},
+  {"id": "C005", "name": "Rao Residence (sample)", "contact": "Homeowner", "phone": "+91-90000-00105", "email": "rao.home@example.com", "zone": "Kondapur", "type": "home", "amc": false, "language": "en",
+   "equipment": [{"id": "EQ-501", "kind": "solar", "model": "5 kWp rooftop solar, 5 kW grid-tie inverter", "installed": "2024-01-25"}],
+   "history": []},
+  {"id": "C006", "name": "Shanti Senior Care Home", "contact": "Administrator", "phone": "+91-90000-00106", "email": "admin@shanticare.example", "zone": "Kukatpally", "type": "care_home", "amc": true, "language": "en",
+   "equipment": [{"id": "EQ-601", "kind": "cctv_iot", "model": "16-channel NVR, 12 IP cameras", "installed": "2023-08-08"}, {"id": "EQ-602", "kind": "ups_inverter", "model": "3 kVA inverter", "installed": "2022-11-11"}],
+   "history": []}
+]

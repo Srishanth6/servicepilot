@@ -1,0 +1,51 @@
+{
+  "name": "VoltCare Field Services (sample firm)",
+  "city": "Hyderabad",
+  "gstin": "36AAAAA0000A1Z5 (sample)",
+  "currency": "INR",
+  "gst_rate": 0.18,
+  "business_hours": {
+    "start": "09:00",
+    "end": "18:00"
+  },
+  "slots": [
+    "09:00",
+    "11:00",
+    "14:00",
+    "16:00"
+  ],
+  "slot_hours": 2,
+  "sla_hours": {
+    "P1": 4,
+    "P2": 24,
+    "P3": 72
+  },
+  "policy": {
+    "auto_approve_quote_below": 2500,
+    "auto_approve_requires_existing_customer": true,
+    "always_approve_invoices": true,
+    "max_discount_pct": 15,
+    "rework_window_days": 30,
+    "min_diagnosis_confidence": 0.45,
+    "max_agent_steps": 24,
+    "followup_quote_hours": 24,
+    "followup_feedback_hours": 48
+  },
+  "services_offered": [
+    "ups_inverter",
+    "solar",
+    "hvac",
+    "motor_pump",
+    "electrical_panel",
+    "dg_set",
+    "cctv_iot",
+    "battery"
+  ],
+  "out_of_scope_examples": [
+    "plumbing",
+    "carpentry",
+    "painting",
+    "pest control",
+    "mobile phone repair"
+  ]
+}

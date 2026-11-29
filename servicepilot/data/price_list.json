@@ -1,0 +1,29 @@
+{
+  "callout": {"code": "SVC-CALL", "desc": "Site visit / call-out", "price": 499},
+  "labour_per_hour": {"code": "LAB-HR", "desc": "Technician labour (per hour)", "price": 650},
+  "emergency_multiplier": 1.5,
+  "amc_discount_pct": 10,
+  "parts": {
+    "BAT-12V-42AH": {"desc": "12V 42Ah SMF battery", "price": 4200},
+    "BAT-12V-150AH": {"desc": "12V 150Ah tubular battery", "price": 13500},
+    "FAN-UPS": {"desc": "UPS cooling fan", "price": 650},
+    "CAP-RUN-25UF": {"desc": "Run capacitor 25 uF", "price": 380},
+    "CAP-START-MOTOR": {"desc": "Motor start capacitor", "price": 520},
+    "BRG-6205": {"desc": "Bearing 6205-2RS (pair)", "price": 900},
+    "REF-R32-KG": {"desc": "R32 refrigerant (per kg)", "price": 1400},
+    "LEAK-REPAIR": {"desc": "Brazing / leak repair kit", "price": 950},
+    "FILTER-AC": {"desc": "AC filter set", "price": 450},
+    "MCB-63A": {"desc": "63A TP MCB", "price": 2100},
+    "LUG-KIT": {"desc": "Cable lugs + termination kit", "price": 600},
+    "THERMAL-SCAN": {"desc": "Thermal imaging scan of panel", "price": 1200},
+    "SPD-DC": {"desc": "DC surge protection device", "price": 1800},
+    "MC4-PAIR": {"desc": "MC4 connector pair", "price": 250},
+    "PANEL-CLEAN": {"desc": "Solar panel cleaning (per kWp)", "price": 150},
+    "DG-BAT-12V-88AH": {"desc": "DG starter battery 12V 88Ah", "price": 7800},
+    "DG-SERVICE-KIT": {"desc": "DG filters + oil service kit", "price": 3200},
+    "HDD-4TB": {"desc": "4 TB surveillance HDD", "price": 7600},
+    "POE-SWITCH-8": {"desc": "8-port PoE switch", "price": 5200},
+    "CONTACTOR-32A": {"desc": "32A contactor", "price": 1650},
+    "SENSOR-VIB": {"desc": "IoT vibration sensor (pilot)", "price": 2900}
+  }
+}
