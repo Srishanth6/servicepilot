@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ServicePilot · AI operations agent</title>
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f172a'/><path d='M18 4 8 18h7l-2 10 10-14h-7z' fill='%23facc15'/></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">⚡</span>
+    <div><div class="title">ServicePilot</div><div class="sub" id="firm">AI operations agent</div></div>
+  </div>
+  <div class="status">
+    <span class="pill" id="engine" title="Language engine">engine</span>
+    <span class="pill ghost" id="clock" title="Business clock (IST)">--</span>
+    <button class="btn sm ghost" id="advance" title="Advance the business clock and run due follow-ups">⏩ +24h</button>
+    <button class="btn sm ghost" id="reset" title="Reset demo data">↺</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="inbox" class="active">📥<span>Inbox</span></button>
+  <button data-tab="approvals">✅<span>Approvals</span><b class="badge" id="b-approvals"></b></button>
+  <button data-tab="tickets">🧾<span>Jobs</span></button>
+  <button data-tab="schedule">🗓️<span>Schedule</span></button>
+  <button data-tab="summary">📊<span>Owner</span></button>
+  <button data-tab="eval">🧪<span>Eval</span></button>
+</nav>
+
+<main>
+  <section id="tab-inbox" class="tab active">
+    <div class="row between">
+      <h2>Incoming requests</h2>
+      <button class="btn primary" id="run-all">▶ Let the agent handle all new</button>
+    </div>
+    <div id="inbox" class="list"></div>
+    <details class="card compose" id="compose">
+      <summary>✉️ Simulate a new customer message</summary>
+      <div class="grid2">
+        <label>Channel<select id="c-channel"><option>whatsapp</option><option>email</option><option>sms</option></select></label>
+        <label>From (email or phone)<input id="c-sender" value="+91-90000-00102"></label>
+      </div>
+      <label>Message<textarea id="c-body" rows="3">Pump motor vibrating a lot, sensor shows vib 8.9 mm/s and 13.5A. Please send someone.</textarea></label>
+      <div class="row wrap">
+        <button class="btn primary" id="c-send">Send to agent</button>
+        <span class="muted small">Presets:</span>
+        <button class="chip" data-preset="ups">UPS log</button>
+        <button class="chip" data-preset="safety">Sparks!</button>
+        <button class="chip" data-preset="vague">Vague</button>
+        <button class="chip" data-preset="inject">Injection</button>
+      </div>
+    </details>
+  </section>
+
+  <section id="tab-approvals" class="tab">
+    <h2>Waiting for your sign-off</h2>
+    <p class="muted small">The agent never sends a price the policy doesn't allow. Quotes over the limit, new customers, safety jobs and every invoice land here.</p>
+    <div id="approvals" class="list"></div>
+  </section>
+
+  <section id="tab-tickets" class="tab">
+    <h2>Jobs</h2>
+    <div id="tickets" class="list"></div>
+  </section>
+
+  <section id="tab-schedule" class="tab">
+    <h2>Technician schedule</h2>
+    <div id="schedule"></div>
+    <p class="muted small legend"><span class="cell held">held</span> tentative (awaiting customer) <span class="cell confirmed">confirmed</span> <span class="cell done">done</span> <span class="cell other">other work</span></p>
+  </section>
+
+  <section id="tab-summary" class="tab">
+    <div class="row between"><h2>Owner's daily summary</h2><button class="btn sm" id="refresh-summary">Refresh</button></div>
+    <div id="summary"></div>
+    <h3>Messages sent by the agent</h3>
+    <div id="outbox" class="list"></div>
+    <h3>Agent runs</h3>
+    <div id="runs" class="list"></div>
+  </section>
+
+  <section id="tab-eval" class="tab">
+    <div class="row between"><h2>How well does it work?</h2><button class="btn primary" id="run-eval">▶ Run evaluation</button></div>
+    <p class="muted small">Runs the agent on 45 labelled scenarios (30 dev + 15 held-out) on a fresh simulated day and measures routing, diagnosis, priority, safety, approvals and scheduling.</p>
+    <div id="eval"></div>
+  </section>
+</main>
+
+<aside id="drawer" class="drawer" aria-hidden="true">
+  <div class="drawer-head"><h3 id="d-title">Agent trace</h3><button class="btn sm ghost" id="d-close">✕</button></div>
+  <div id="d-body"></div>
+</aside>
+<div id="toast" class="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
